@@ -1,0 +1,3334 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VetQuick",
+    "description": "API VetQuick",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/sync/governo/animais/{id_animais}": {
+      "post": {
+        "tags": [
+          "Sincronização Governo"
+        ],
+        "summary": "Sync Animal Endpoint",
+        "operationId": "sync_animal_endpoint_api_sync_governo_animais__id_animais__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sync/governo/vacinas/{id_vacina}": {
+      "post": {
+        "tags": [
+          "Sincronização Governo"
+        ],
+        "summary": "Sync Vacina Endpoint",
+        "operationId": "sync_vacina_endpoint_api_sync_governo_vacinas__id_vacina__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_vacina",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Vacina"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sync/governo/vacinas-antirrabicas/lote": {
+      "post": {
+        "tags": [
+          "Sincronização Governo"
+        ],
+        "summary": "Sync Lote Antirrabicas Endpoint",
+        "operationId": "sync_lote_antirrabicas_endpoint_api_sync_governo_vacinas_antirrabicas_lote_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/auth": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Login Veterinario",
+        "operationId": "login_veterinario_api_auth_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Logout Veterinario",
+        "operationId": "logout_veterinario_api_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Registrar Veterinario",
+        "operationId": "registrar_veterinario_api_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VeterinarioRegistroRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeterinarioRegistroResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/confirmar-senha": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Confirmar Senha Veterinario",
+        "operationId": "confirmar_senha_veterinario_api_auth_confirmar_senha_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VeterinarioConfirmarSenhaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeterinarioRegistroResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Me Endpoint",
+        "operationId": "me_endpoint_api_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VeterinariosResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/cep/busca": {
+      "get": {
+        "summary": "Buscar Cep Por Endereco Endpoint",
+        "operationId": "buscar_cep_por_endereco_endpoint_api_cep_busca_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "uf",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uf"
+            }
+          },
+          {
+            "name": "cidade",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cidade"
+            }
+          },
+          {
+            "name": "logradouro",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Logradouro"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cep/{cep}": {
+      "get": {
+        "summary": "Get Endereco Cep Endpoint",
+        "operationId": "get_endereco_cep_endpoint_api_cep__cep__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cep",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cep"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tutores/": {
+      "get": {
+        "summary": "Get Tutores Endpoint",
+        "operationId": "get_tutores_endpoint_api_tutores__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TutoresResponse"
+                  },
+                  "title": "Response Get Tutores Endpoint Api Tutores  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Tutores Endpoint",
+        "operationId": "create_tutores_endpoint_api_tutores__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TutoresCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TutoresResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tutores/{id_tutores}": {
+      "get": {
+        "summary": "Get Tutor Endpoint",
+        "operationId": "get_tutor_endpoint_api_tutores__id_tutores__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_tutores",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Tutores"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TutoresResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update Tutor Endpoint",
+        "operationId": "update_tutor_endpoint_api_tutores__id_tutores__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_tutores",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Tutores"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TutoresCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TutoresResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Tutor Endpoint",
+        "operationId": "delete_tutor_endpoint_api_tutores__id_tutores__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_tutores",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Tutores"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TutoresResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/especies/": {
+      "get": {
+        "summary": "Get Especies Endpoint",
+        "operationId": "get_especies_endpoint_api_especies__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/veterinarios/": {
+      "get": {
+        "summary": "Get Veterinarios Options Endpoint",
+        "operationId": "get_veterinarios_options_endpoint_api_veterinarios__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VeterinarioListResponse"
+                  },
+                  "type": "array",
+                  "title": "Response Get Veterinarios Options Endpoint Api Veterinarios  Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/racas/": {
+      "get": {
+        "summary": "Get Racas Endpoint",
+        "operationId": "get_racas_endpoint_api_racas__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "especie",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Especie"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/animais/": {
+      "get": {
+        "summary": "Get Animais List Endpoint",
+        "operationId": "get_animais_list_endpoint_api_animais__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnimaisResponse"
+                  },
+                  "title": "Response Get Animais List Endpoint Api Animais  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Animais Endpoint",
+        "operationId": "create_animais_endpoint_api_animais__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnimaisCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnimaisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/animais/{id_animais}": {
+      "get": {
+        "summary": "Get Animais Endpoint",
+        "operationId": "get_animais_endpoint_api_animais__id_animais__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnimaisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update Animal Endpoint",
+        "operationId": "update_animal_endpoint_api_animais__id_animais__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnimaisCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnimaisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Animal Endpoint",
+        "operationId": "delete_animal_endpoint_api_animais__id_animais__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnimaisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/animais/{id_animais}/microchip": {
+      "get": {
+        "summary": "Get Microchip Animal Endpoint",
+        "operationId": "get_microchip_animal_endpoint_api_animais__id_animais__microchip_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MicrochipResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Microchip Animal Endpoint",
+        "operationId": "create_microchip_animal_endpoint_api_animais__id_animais__microchip_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MicrochipUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MicrochipResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update Microchip Animal Endpoint",
+        "operationId": "update_microchip_animal_endpoint_api_animais__id_animais__microchip_put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MicrochipUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MicrochipResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Patch Microchip Animal Endpoint",
+        "operationId": "patch_microchip_animal_endpoint_api_animais__id_animais__microchip_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MicrochipUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MicrochipResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Microchip Animal Endpoint",
+        "operationId": "delete_microchip_animal_endpoint_api_animais__id_animais__microchip_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MicrochipResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/animais/{id_animais}/consultas": {
+      "get": {
+        "summary": "Get Consultas Animal Endpoint",
+        "operationId": "get_consultas_animal_endpoint_api_animais__id_animais__consultas_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConsultasResponse"
+                  },
+                  "title": "Response Get Consultas Animal Endpoint Api Animais  Id Animais  Consultas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/consultas/": {
+      "get": {
+        "summary": "Get Consultas Endpoint",
+        "operationId": "get_consultas_endpoint_api_consultas__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConsultasResponse"
+                  },
+                  "title": "Response Get Consultas Endpoint Api Consultas  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Consultas Endpoint",
+        "operationId": "create_consultas_endpoint_api_consultas__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultasCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/consultas/{id_consulta}": {
+      "get": {
+        "summary": "Get Consulta Endpoint",
+        "operationId": "get_consulta_endpoint_api_consultas__id_consulta__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_consulta",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Consulta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update Consulta Endpoint",
+        "operationId": "update_consulta_endpoint_api_consultas__id_consulta__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_consulta",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Consulta"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultasCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Consulta Endpoint",
+        "operationId": "delete_consulta_endpoint_api_consultas__id_consulta__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_consulta",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Consulta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/animais/{id_animais}/vacinas": {
+      "get": {
+        "summary": "Get Vacinas Animal Endpoint",
+        "operationId": "get_vacinas_animal_endpoint_api_animais__id_animais__vacinas_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_animais",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Animais"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VacinasResponse"
+                  },
+                  "title": "Response Get Vacinas Animal Endpoint Api Animais  Id Animais  Vacinas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vacinas/": {
+      "get": {
+        "summary": "Get Vacinas Endpoint",
+        "operationId": "get_vacinas_endpoint_api_vacinas__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VacinasResponse"
+                  },
+                  "title": "Response Get Vacinas Endpoint Api Vacinas  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Vacinas Endpoint",
+        "operationId": "create_vacinas_endpoint_api_vacinas__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VacinasCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VacinasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vacinas/{id_vacinas}": {
+      "get": {
+        "summary": "Get Vacina Endpoint",
+        "operationId": "get_vacina_endpoint_api_vacinas__id_vacinas__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_vacinas",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Vacinas"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VacinasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vacinas/{id_vacina}": {
+      "put": {
+        "summary": "Update Vacina Endpoint",
+        "operationId": "update_vacina_endpoint_api_vacinas__id_vacina__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_vacina",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Vacina"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VacinasCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VacinasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Vacina Endpoint",
+        "operationId": "delete_vacina_endpoint_api_vacinas__id_vacina__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id_vacina",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id Vacina"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VacinasResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnimaisCreate": {
+        "properties": {
+          "tutor": {
+            "type": "integer",
+            "title": "Tutor"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "idade_estimada": {
+            "type": "integer",
+            "title": "Idade Estimada"
+          },
+          "sexo": {
+            "type": "string",
+            "title": "Sexo"
+          },
+          "cor": {
+            "type": "string",
+            "title": "Cor"
+          },
+          "peso_atual_kg": {
+            "type": "string",
+            "title": "Peso Atual Kg"
+          },
+          "especie": {
+            "type": "string",
+            "title": "Especie"
+          },
+          "raca": {
+            "type": "string",
+            "title": "Raca"
+          },
+          "situacao": {
+            "type": "string",
+            "title": "Situacao"
+          },
+          "id_rfid": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Rfid"
+          },
+          "data_rfid_vinculo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Rfid Vinculo"
+          },
+          "vet_rfid_vinculo": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vet Rfid Vinculo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tutor",
+          "nome",
+          "idade_estimada",
+          "sexo",
+          "cor",
+          "peso_atual_kg",
+          "especie",
+          "raca",
+          "situacao",
+          "id_rfid",
+          "vet_rfid_vinculo"
+        ],
+        "title": "AnimaisCreate"
+      },
+      "AnimaisResponse": {
+        "properties": {
+          "id_animais": {
+            "type": "integer",
+            "title": "Id Animais"
+          },
+          "tutor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tutor"
+          },
+          "nome_tutor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome Tutor"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "idade_estimada": {
+            "type": "integer",
+            "title": "Idade Estimada"
+          },
+          "sexo": {
+            "type": "string",
+            "title": "Sexo"
+          },
+          "cor": {
+            "type": "string",
+            "title": "Cor"
+          },
+          "peso_atual_kg": {
+            "type": "string",
+            "title": "Peso Atual Kg"
+          },
+          "especie": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Especie"
+          },
+          "raca": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raca"
+          },
+          "situacao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Situacao"
+          },
+          "id_rfid": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Rfid"
+          },
+          "data_rfid_vinculo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Rfid Vinculo"
+          },
+          "vet_rfid_vinculo": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vet Rfid Vinculo"
+          },
+          "nome_veterinario_vinculo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome Veterinario Vinculo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_animais",
+          "tutor",
+          "nome",
+          "idade_estimada",
+          "sexo",
+          "cor",
+          "peso_atual_kg",
+          "id_rfid",
+          "vet_rfid_vinculo"
+        ],
+        "title": "AnimaisResponse"
+      },
+      "ConsultasCreate": {
+        "properties": {
+          "animal_atendido": {
+            "type": "integer",
+            "title": "Animal Atendido"
+          },
+          "vet_responsavel": {
+            "type": "integer",
+            "title": "Vet Responsavel"
+          },
+          "datahora_atendimento": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Datahora Atendimento"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motivo"
+          },
+          "anamnese": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Anamnese"
+          },
+          "sintomas": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sintomas"
+          },
+          "diagnostico": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diagnostico"
+          },
+          "tratamento": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tratamento"
+          },
+          "prescr_medicam": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prescr Medicam"
+          },
+          "peso_kg": {
+            "type": "string",
+            "title": "Peso Kg"
+          },
+          "temperatura": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperatura"
+          },
+          "obser": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Obser"
+          },
+          "situacao_atual": {
+            "$ref": "#/components/schemas/Situacao1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "animal_atendido",
+          "vet_responsavel",
+          "datahora_atendimento",
+          "peso_kg",
+          "situacao_atual"
+        ],
+        "title": "ConsultasCreate"
+      },
+      "ConsultasResponse": {
+        "properties": {
+          "id_consulta": {
+            "type": "integer",
+            "title": "Id Consulta"
+          },
+          "animal_atendido": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Animal Atendido"
+          },
+          "vet_responsavel": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vet Responsavel"
+          },
+          "datahora_atendimento": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Datahora Atendimento"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motivo"
+          },
+          "anamnese": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Anamnese"
+          },
+          "sintomas": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sintomas"
+          },
+          "diagnostico": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diagnostico"
+          },
+          "tratamento": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tratamento"
+          },
+          "prescr_medicam": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prescr Medicam"
+          },
+          "peso_kg": {
+            "type": "string",
+            "title": "Peso Kg"
+          },
+          "temperatura": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperatura"
+          },
+          "obser": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Obser"
+          },
+          "situacao_atual": {
+            "$ref": "#/components/schemas/Situacao1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_consulta",
+          "animal_atendido",
+          "vet_responsavel",
+          "datahora_atendimento",
+          "peso_kg",
+          "situacao_atual"
+        ],
+        "title": "ConsultasResponse"
+      },
+      "EnderecosResponse": {
+        "properties": {
+          "id_endereco": {
+            "type": "integer",
+            "title": "Id Endereco"
+          },
+          "logradouro": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logradouro"
+          },
+          "numero_telefone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numero Telefone"
+          },
+          "bairro": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bairro"
+          },
+          "cidade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cidade"
+          },
+          "uf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uf"
+          },
+          "codibge": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codibge"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_endereco"
+        ],
+        "title": "EnderecosResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "senha": {
+            "type": "string",
+            "title": "Senha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "senha"
+        ],
+        "title": "LoginRequest"
+      },
+      "MicrochipResponse": {
+        "properties": {
+          "id_animais": {
+            "type": "integer",
+            "title": "Id Animais"
+          },
+          "id_rfid": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Rfid"
+          },
+          "data_rfid_vinculo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Rfid Vinculo"
+          },
+          "vet_rfid_vinculo": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vet Rfid Vinculo"
+          },
+          "nome_vet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome Vet"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_animais",
+          "id_rfid",
+          "vet_rfid_vinculo"
+        ],
+        "title": "MicrochipResponse"
+      },
+      "MicrochipUpdate": {
+        "properties": {
+          "id_rfid": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Rfid",
+            "description": "Código numérico positivo do RFID"
+          },
+          "data_rfid_vinculo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Rfid Vinculo"
+          },
+          "vet_rfid_vinculo": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vet Rfid Vinculo",
+            "description": "ID do veterinário responsável"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_rfid",
+          "vet_rfid_vinculo"
+        ],
+        "title": "MicrochipUpdate"
+      },
+      "Situacao1": {
+        "type": "string",
+        "enum": [
+          "agendada",
+          "realizada",
+          "cancelada",
+          "nao compareceu"
+        ],
+        "title": "Situacao1"
+      },
+      "Situacao2": {
+        "type": "string",
+        "enum": [
+          "Agendada",
+          "Aplicada",
+          "Cancelada"
+        ],
+        "title": "Situacao2"
+      },
+      "Tipo": {
+        "type": "string",
+        "enum": [
+          "Única",
+          "Multipla",
+          "Reforço",
+          "Anual",
+          "Antirrabica"
+        ],
+        "title": "Tipo"
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in"
+        ],
+        "title": "TokenResponse"
+      },
+      "TutoresCreate": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "telefone": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "pattern": "^\\d+$",
+            "title": "Telefone"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "datanascimento": {
+            "type": "string",
+            "format": "date",
+            "title": "Datanascimento"
+          },
+          "datacadastro": {
+            "type": "string",
+            "format": "date",
+            "title": "Datacadastro"
+          },
+          "cadastroconfirmado": {
+            "type": "boolean",
+            "title": "Cadastroconfirmado"
+          },
+          "cpf_tutor": {
+            "type": "string",
+            "title": "Cpf Tutor"
+          },
+          "cep": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cep",
+            "description": "CEP do tutor para preenchimento automático via ViaCEP"
+          },
+          "numero_telefone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20,
+                "minLength": 1,
+                "pattern": "^\\d+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numero Telefone"
+          },
+          "logradouro": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logradouro"
+          },
+          "bairro": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bairro"
+          },
+          "cidade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cidade"
+          },
+          "uf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uf"
+          },
+          "codibge": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codibge"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "telefone",
+          "email",
+          "datanascimento",
+          "datacadastro",
+          "cadastroconfirmado",
+          "cpf_tutor"
+        ],
+        "title": "TutoresCreate"
+      },
+      "TutoresResponse": {
+        "properties": {
+          "id_tutores": {
+            "type": "integer",
+            "title": "Id Tutores"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "telefone": {
+            "type": "string",
+            "title": "Telefone"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "datanascimento": {
+            "type": "string",
+            "format": "date",
+            "title": "Datanascimento"
+          },
+          "datacadastro": {
+            "type": "string",
+            "format": "date",
+            "title": "Datacadastro"
+          },
+          "cadastroconfirmado": {
+            "type": "boolean",
+            "title": "Cadastroconfirmado"
+          },
+          "cpf_tutor": {
+            "type": "string",
+            "title": "Cpf Tutor"
+          },
+          "cep": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cep"
+          },
+          "endereco_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endereco Id"
+          },
+          "endereco": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnderecosResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_tutores",
+          "nome",
+          "telefone",
+          "email",
+          "datanascimento",
+          "datacadastro",
+          "cadastroconfirmado",
+          "cpf_tutor"
+        ],
+        "title": "TutoresResponse"
+      },
+      "VacinasCreate": {
+        "properties": {
+          "animal_atendido": {
+            "type": "integer",
+            "title": "Animal Atendido"
+          },
+          "vet_responsavel": {
+            "type": "integer",
+            "title": "Vet Responsavel"
+          },
+          "nome_vacina": {
+            "type": "string",
+            "title": "Nome Vacina"
+          },
+          "tipo": {
+            "$ref": "#/components/schemas/Tipo"
+          },
+          "fabricante": {
+            "type": "string",
+            "title": "Fabricante"
+          },
+          "lote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lote"
+          },
+          "data_vacina": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Vacina"
+          },
+          "dose_vacina": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dose Vacina"
+          },
+          "via_aplicacao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Via Aplicacao"
+          },
+          "data_prox_dose": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Prox Dose"
+          },
+          "validade_lote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validade Lote"
+          },
+          "observ": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observ"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/Situacao2"
+          }
+        },
+        "type": "object",
+        "required": [
+          "animal_atendido",
+          "vet_responsavel",
+          "nome_vacina",
+          "tipo",
+          "fabricante",
+          "situacao"
+        ],
+        "title": "VacinasCreate"
+      },
+      "VacinasResponse": {
+        "properties": {
+          "id_vacina": {
+            "type": "integer",
+            "title": "Id Vacina"
+          },
+          "animal_atendido": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Animal Atendido"
+          },
+          "nome_animal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome Animal"
+          },
+          "vet_responsavel": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vet Responsavel"
+          },
+          "nome_vet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome Vet"
+          },
+          "nome_vacina": {
+            "type": "string",
+            "title": "Nome Vacina"
+          },
+          "tipo": {
+            "$ref": "#/components/schemas/Tipo"
+          },
+          "fabricante": {
+            "type": "string",
+            "title": "Fabricante"
+          },
+          "lote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lote"
+          },
+          "data_vacina": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Vacina"
+          },
+          "dose_vacina": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dose Vacina"
+          },
+          "via_aplicacao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Via Aplicacao"
+          },
+          "data_prox_dose": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Prox Dose"
+          },
+          "validade_lote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validade Lote"
+          },
+          "observ": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observ"
+          },
+          "situacao": {
+            "$ref": "#/components/schemas/Situacao2"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_vacina",
+          "animal_atendido",
+          "vet_responsavel",
+          "nome_vacina",
+          "tipo",
+          "fabricante",
+          "situacao"
+        ],
+        "title": "VacinasResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VeterinarioConfirmarSenhaRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "senha": {
+            "type": "string",
+            "minLength": 8,
+            "title": "Senha",
+            "description": "Senha do veterinário (mínimo 8 caracteres)"
+          },
+          "confirmar_senha": {
+            "type": "string",
+            "minLength": 8,
+            "title": "Confirmar Senha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "senha",
+          "confirmar_senha"
+        ],
+        "title": "VeterinarioConfirmarSenhaRequest"
+      },
+      "VeterinarioListResponse": {
+        "properties": {
+          "id_vets": {
+            "type": "integer",
+            "title": "Id Vets"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "ativo": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ativo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_vets",
+          "nome"
+        ],
+        "title": "VeterinarioListResponse"
+      },
+      "VeterinarioRegistroRequest": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "telefone": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "pattern": "^\\d+$",
+            "title": "Telefone"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "cpf_vet": {
+            "type": "string",
+            "title": "Cpf Vet"
+          },
+          "crmv_num": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "pattern": "^\\d+$",
+            "title": "Crmv Num"
+          },
+          "uf_crmv": {
+            "type": "string",
+            "title": "Uf Crmv"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "telefone",
+          "email",
+          "cpf_vet",
+          "crmv_num",
+          "uf_crmv"
+        ],
+        "title": "VeterinarioRegistroRequest"
+      },
+      "VeterinarioRegistroResponse": {
+        "properties": {
+          "id_vets": {
+            "type": "integer",
+            "title": "Id Vets"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "cadastrado": {
+            "type": "boolean",
+            "title": "Cadastrado"
+          },
+          "senhaconfirmada": {
+            "type": "boolean",
+            "title": "Senhaconfirmada"
+          },
+          "ativo": {
+            "type": "boolean",
+            "title": "Ativo"
+          },
+          "mensagem": {
+            "type": "string",
+            "title": "Mensagem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_vets",
+          "nome",
+          "email",
+          "cadastrado",
+          "senhaconfirmada",
+          "ativo",
+          "mensagem"
+        ],
+        "title": "VeterinarioRegistroResponse"
+      },
+      "VeterinariosResponse": {
+        "properties": {
+          "id_vets": {
+            "type": "integer",
+            "title": "Id Vets"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "telefone": {
+            "type": "string",
+            "title": "Telefone"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "datacadastro": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Datacadastro"
+          },
+          "cpf_vet": {
+            "type": "string",
+            "title": "Cpf Vet"
+          },
+          "datahora_ultacesso": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Datahora Ultacesso"
+          },
+          "cadastrado": {
+            "type": "boolean",
+            "title": "Cadastrado"
+          },
+          "senhaconfirmada": {
+            "type": "boolean",
+            "title": "Senhaconfirmada"
+          },
+          "ativo": {
+            "type": "boolean",
+            "title": "Ativo"
+          },
+          "crmv_num": {
+            "type": "string",
+            "title": "Crmv Num"
+          },
+          "uf_crmv": {
+            "type": "string",
+            "title": "Uf Crmv"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_vets",
+          "nome",
+          "telefone",
+          "email",
+          "datacadastro",
+          "cpf_vet",
+          "datahora_ultacesso",
+          "cadastrado",
+          "senhaconfirmada",
+          "ativo",
+          "crmv_num",
+          "uf_crmv"
+        ],
+        "title": "VeterinariosResponse"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

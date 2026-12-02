@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>VetQuick | Acesso</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="welcome-panel" aria-label="Sobre o VetQuick">
+      <a class="brand" href="/" aria-label="VetQuick, página inicial">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VetQuick</span>
+      </a>
+      <div class="welcome-copy">
+        <span class="eyebrow">Cuidado que acompanha</span>
+        <h1>Mais tempo para cuidar. Tudo em um só lugar.</h1>
+        <p>Entre na sua conta para organizar atendimentos e acompanhar a saúde dos seus pacientes.</p>
+      </div>
+      <div class="welcome-note">
+        <span class="note-icon" aria-hidden="true">+</span>
+        <p>Feito para quem cuida de verdade.</p>
+      </div>
+      <span class="decor decor-one" aria-hidden="true"></span>
+      <span class="decor decor-two" aria-hidden="true"></span>
+    </section>
+
+    <section class="form-panel" aria-label="Acesso à conta">
+      <div class="auth-card">
+        <div class="mobile-brand" aria-hidden="true">
+          <span class="brand-mark">V</span>
+          <span>VetQuick</span>
+        </div>
+        <p class="eyebrow form-eyebrow">Área do veterinário</p>
+        <h2 id="form-title">Que bom ter você de volta</h2>
+        <p class="form-description" id="form-description">Acesse sua conta para continuar.</p>
+
+        <div class="tab-list" role="tablist" aria-label="Escolha uma opção">
+          <button class="tab-button is-active" id="login-tab" type="button" role="tab"
+            aria-selected="true" aria-controls="login-form" data-mode="login">Entrar</button>
+          <button class="tab-button" id="register-tab" type="button" role="tab"
+            aria-selected="false" aria-controls="register-form" data-mode="register">Criar conta</button>
+        </div>
+
+        <div class="message" id="form-message" role="status" aria-live="polite" hidden></div>
+
+        <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="login-tab">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" name="email" type="email" autocomplete="email"
+            placeholder="voce@exemplo.com" required>
+          <label for="login-password">Senha</label>
+          <input id="login-password" name="senha" type="password" autocomplete="current-password"
+            placeholder="Sua senha" required>
+          <button class="submit-button" type="submit">
+            <span>Entrar na minha conta</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="register-tab" hidden>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="register-name">Nome completo</label>
+              <input id="register-name" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required>
+            </div>
+            <div class="field">
+              <label for="register-email">E-mail</label>
+              <input id="register-email" name="email" type="email" autocomplete="email"
+                placeholder="voce@exemplo.com" required>
+            </div>
+            <div class="field">
+              <label for="register-phone">Telefone</label>
+              <input id="register-phone" name="telefone" type="tel" autocomplete="tel"
+                inputmode="numeric" placeholder="(11) 99999-9999" required>
+            </div>
+            <div class="field">
+              <label for="register-cpf">CPF</label>
+              <input id="register-cpf" name="cpf_vet" type="text" inputmode="numeric"
+                autocomplete="off" placeholder="000.000.000-00" minlength="11" maxlength="14" required>
+            </div>
+            <div class="field">
+              <label for="register-crmv">Nº do CRMV</label>
+              <input id="register-crmv" name="crmv_num" type="text" inputmode="numeric"
+                maxlength="20" placeholder="Ex.: 12345" required>
+            </div>
+            <div class="field">
+              <label for="register-state">UF do CRMV</label>
+              <select id="register-state" name="uf_crmv" required>
+                <option value="" selected disabled>Selecione</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                <option>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="register-password">Senha</label>
+              <input id="register-password" name="senha" type="password" autocomplete="new-password"
+                minlength="8" placeholder="Mínimo de 8 caracteres" required>
+            </div>
+            <div class="field">
+              <label for="register-password-confirm">Confirmar senha</label>
+              <input id="register-password-confirm" name="confirmar_senha" type="password"
+                autocomplete="new-password" minlength="8" placeholder="Digite novamente" required>
+            </div>
+          </div>
+          <button class="submit-button" type="submit">
+            <span>Criar minha conta</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="security-note"><span aria-hidden="true">●</span> Seus dados são tratados com segurança.</p>
+      </div>
+      <p class="copyright">VetQuick <span aria-hidden="true">·</span> Cuidado simples, gestão inteligente</p>
+    </section>
+  </main>
+</body>
+</html>
