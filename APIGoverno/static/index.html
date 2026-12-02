@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>PetGov | Registros de animais e vacinas</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="PetGov, início">
+        <span class="brand-mark" aria-hidden="true">p</span>
+        <span>pet<span class="brand-accent">gov</span><small>GESTÃO ANIMAL</small></span>
+      </a>
+
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-item active" type="button" data-view="animals">
+          <span class="nav-icon" aria-hidden="true">♡</span> Animais
+          <span class="nav-count" id="animal-nav-count">—</span>
+        </button>
+        <button class="nav-item" type="button" data-view="vaccines">
+          <span class="nav-icon" aria-hidden="true">✚</span> Vacinações
+          <span class="nav-count" id="vaccine-nav-count">—</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <strong>Cuidado que protege.</strong>
+        <p>Acompanhe os registros e mantenha a saúde animal em dia.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot" id="connection-dot"></span><span id="connection-label">Conectando à API...</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Painel <span>/</span> <strong id="breadcrumb-current">Animais</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="today-label"></span>
+          <button class="refresh-button" id="refresh-button" type="button">
+            <span aria-hidden="true">↻</span> Atualizar dados
+          </button>
+          <div class="user-avatar" aria-label="Área administrativa">A</div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">GESTÃO E BEM-ESTAR</p>
+            <h1 id="page-title">Registros de animais</h1>
+            <p class="page-description" id="page-description">Consulte os dados de identificação, tutores e situação dos animais.</p>
+          </div>
+          <span class="updated-label" id="updated-label">Aguardando dados</span>
+        </section>
+
+        <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+        <section class="data-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="table-title">Registros de animais</h2>
+              <p id="table-description">Consulte os animais cadastrados no sistema.</p>
+            </div>
+            <div class="panel-actions">
+              <button class="primary-button" id="add-animal-button" type="button">＋ Cadastrar animal</button>
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input id="search-input" type="search" placeholder="Buscar registros..." autocomplete="off" aria-label="Buscar registros">
+              </label>
+            </div>
+          </div>
+          <div class="filter-row" id="filter-row" hidden>
+            <label class="filter-select">
+              <span>Filtrar por situação</span>
+              <select id="status-filter" aria-label="Filtrar por situação">
+                <option value="">Todas as situações</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="table-head"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="results-label">Carregando registros...</span>
+            <span class="data-source"><span class="status-dot" id="data-dot"></span><span id="data-source-label">Dados atualizados da API</span></span>
+          </div>
+        </section>
+
+        <footer class="page-footer">PetGov <span>·</span> Gestão responsável para uma vida mais saudável.</footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="animal-dialog" id="animal-dialog" aria-labelledby="animal-dialog-title">
+    <form id="animal-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">CADASTRO ANIMAL</p>
+          <h2 id="animal-dialog-title">Cadastrar animal</h2>
+          <p class="dialog-description">Informe os dados do animal e do tutor. O vínculo RFID é opcional.</p>
+        </div>
+        <button class="dialog-close" type="button" id="close-animal-dialog" aria-label="Fechar formulário">×</button>
+      </div>
+      <div class="form-error" id="animal-form-error" role="alert" hidden></div>
+      <div class="form-grid">
+        <div class="form-field tutor-field" role="group" aria-labelledby="tutor-field-label">
+          <span id="tutor-field-label">Tutor</span>
+          <div class="tutor-input-group">
+            <div class="tutor-id-control">
+              <input name="tutor_id" type="text" inputmode="numeric" pattern="[1-9][0-9]*" required autocomplete="off" placeholder="ID *" aria-label="ID do tutor, obrigatório" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="tutor-options" aria-expanded="false">
+              <div class="tutor-suggestions" id="tutor-options" role="listbox" hidden></div>
+            </div>
+            <input name="nome_tutor" maxlength="255" placeholder="Nome (opcional)" aria-label="Nome do tutor, opcional">
+          </div>
+          <small>Dados de tutores já cadastrados serão preenchidos automaticamente.</small>
+        </div>
+        <label class="form-field"><span>Nome do animal *</span><input name="nome" required maxlength="255" autocomplete="off"></label>
+        <label class="form-field"><span>Idade estimada (anos) *</span><input name="idade_estimada" type="number" min="0" step="1" required></label>
+        <label class="form-field"><span>Sexo *</span><input name="sexo" required maxlength="50" placeholder="Ex.: Fêmea"></label>
+        <label class="form-field"><span>Cor *</span><input name="cor" required maxlength="100"></label>
+        <label class="form-field"><span>Peso atual (kg) *</span><input name="peso_atual_kg" required maxlength="30" placeholder="Ex.: 12,5"></label>
+        <div class="form-field">
+          <label for="species-input">Espécie *</label>
+          <div class="species-control">
+            <input id="species-input" name="especie" required maxlength="100" placeholder="Ex.: Cachorro" autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="species-options" aria-expanded="false">
+            <div class="species-suggestions" id="species-options" role="listbox" hidden></div>
+          </div>
+          <small>Selecione uma opção existente ou informe outra.</small>
+        </div>
+        <label class="form-field"><span>Raça *</span><input name="raca" required maxlength="100" placeholder="Ex.: Vira-lata" list="breed-options"><small>As raças cadastradas para a espécie serão sugeridas.</small></label>
+        <div class="form-field">
+          <label for="animal-status-input">Situação *</label>
+          <div class="status-control">
+            <input id="animal-status-input" name="situacao" required maxlength="100" placeholder="Ex.: Ativo" autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="animal-status-options" aria-expanded="false">
+            <div class="status-suggestions" id="animal-status-options" role="listbox" hidden></div>
+          </div>
+        </div>
+        <label class="form-field"><span>ID RFID</span><input name="id_rfid" type="number" min="1" step="1" aria-describedby="rfid-help"></label>
+        <label class="form-field"><span>Data do vínculo RFID <span class="conditional-required" id="rfid-date-required" hidden>*</span></span><input name="data_rfid_vinculo" type="date"></label>
+        <div class="form-field veterinarian-field" role="group" aria-labelledby="rfid-vet-label">
+          <span id="rfid-vet-label">Veterinário responsável pelo RFID <span class="conditional-required" id="rfid-vet-required" hidden>*</span></span>
+          <div class="veterinarian-input-group">
+            <div class="veterinarian-id-control">
+              <input name="vet_rfid_vinculo" type="number" min="1" step="1" autocomplete="off" placeholder="ID do veterinário" aria-label="ID do veterinário responsável pelo RFID" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="rfid-vet-options" aria-expanded="false">
+              <div class="veterinarian-suggestions" id="rfid-vet-options" role="listbox" hidden></div>
+            </div>
+            <input name="nome_vet_rfid" maxlength="255" placeholder="Nome do veterinário" aria-label="Nome do veterinário">
+          </div>
+          <small>Selecione um ID conhecido para preencher o nome automaticamente.</small>
+        </div>
+      </div>
+      <p class="form-help" id="rfid-help">Se informar o RFID, também informe a data do vínculo e o veterinário responsável.</p>
+      <datalist id="breed-options"></datalist>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancel-animal-dialog" type="button">Cancelar</button>
+        <button class="primary-button" id="save-animal-button" type="submit">Cadastrar animal</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
